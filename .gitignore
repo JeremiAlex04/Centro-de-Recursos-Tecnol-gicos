@@ -1,11 +1,13 @@
 branch_structure.json
 temp_auto_push.bat
 temp_interactive_push.bat
-.gitignore
 
 # Editor / entorno
+.vscode/
 __pycache__/
+*.py[cod]
 *.egg-info/
+*.spec
 .venv/
 dist/
 build/
@@ -13,4 +15,4 @@ build/
 .ruff_cache/
 .tmp/
 config.bat
-node_modules
+node_modules/
