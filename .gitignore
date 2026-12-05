@@ -3,7 +3,6 @@ temp_auto_push.bat
 temp_interactive_push.bat
 
 # Editor / entorno
-.vscode/
 __pycache__/
 *.py[cod]
 *.egg-info/
