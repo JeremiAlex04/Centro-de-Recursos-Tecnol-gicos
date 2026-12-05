@@ -1,0 +1,27 @@
+id: crystaldiskinfo
+name: CrystalDiskInfo - Salud del disco (S.M.A.R.T.)
+category: diagnostico
+summary: Muestra el estado de salud, temperatura y horas de uso de HDD, SSD y NVMe.
+context: >-
+  Lo primero que se revisa ante lentitud extrema, congelamientos o archivos corruptos.
+  Lee los atributos S.M.A.R.T. y clasifica el disco en Bueno, Precaucion o Malo.
+purpose:
+  - Detectar discos a punto de fallar (sectores reasignados o pendientes).
+  - Ver horas de uso, ciclos de encendido y desgaste de SSD.
+  - Decidir si conviene rescatar datos y cambiar el disco antes de reparar Windows.
+tags: [disco, ssd, hdd, smart, salud, temperatura, portable]
+symptoms: ["pc lenta", "disco al 100%", "se congela", "archivos corruptos", "ruido en el disco"]
+risk: low
+requires_admin: true
+requires_internet: true
+license: free (MIT)
+source:
+  type: url
+  url: https://crystalmark.info/en/software/crystaldiskinfo/
+steps:
+  - Descargar la edicion Standard en ZIP (portable) y extraerla.
+  - Ejecutar DiskInfo64.exe como Administrador.
+  - Revisar el "Estado de salud" de cada disco y los atributos 05, C5 y C6.
+  - "Bueno: continuar. Precaucion: respaldar datos pronto. Malo: respaldar YA y reemplazar el disco."
+warnings:
+  - Algunos adaptadores USB no transmiten datos S.M.A.R.T.; conecta el disco internamente si es posible.

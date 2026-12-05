@@ -1,0 +1,25 @@
+id: occt
+name: OCCT - Prueba de estres de CPU, GPU, VRAM y fuente
+category: diagnostico
+summary: Somete el hardware a carga controlada para reproducir apagados, fallos de fuente o artefactos de video.
+context: >-
+  Si el cliente reporta que "solo se apaga jugando o renderizando", OCCT permite aislar en el
+  taller si el fallo proviene de la CPU, la memoria grafica (VRAM) o la fuente de poder (Power).
+purpose:
+  - Detectar inestabilidad de CPU/RAM, fallos de VRAM o caidas de voltaje en la fuente (PSU).
+  - Monitorear temperaturas y frecuencias durante la prueba de carga.
+tags: [estres, cpu, gpu, vram, fuente, psu, apagados, temperatura]
+symptoms: ["pc se apaga jugando", "artefactos en pantalla", "se reinicia bajo carga", "probar fuente de poder"]
+risk: medium
+requires_admin: true
+requires_internet: true
+license: free (uso personal)
+source:
+  type: url
+  url: https://www.ocbase.com/download
+steps:
+  - Descargar el ejecutable portable de OCCT.
+  - Vigilar siempre las temperaturas en el panel derecho durante la prueba.
+  - Ejecutar 15-30 min de prueba CPU+RAM, luego 3D Adaptive / VRAM, y finalmente Power si sospechas de la fuente.
+warnings:
+  - La prueba "Power" lleva CPU y GPU al maximo consumo simultaneo; detenla de inmediato si ves temperaturas criticas (>95 C) o escuchas ruidos electricos anormales en una fuente generica.

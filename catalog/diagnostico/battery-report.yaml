@@ -1,0 +1,25 @@
+id: battery-report
+name: Reporte de salud de bateria (powercfg)
+category: diagnostico
+summary: Genera un informe HTML con la capacidad real de la bateria frente a la de fabrica.
+context: >-
+  Ante una laptop con poca autonomia, el reporte indica cuanto se ha degradado la bateria
+  (Full Charge Capacity frente a Design Capacity) y su historial de uso.
+purpose:
+  - Saber si la bateria necesita reemplazo.
+  - Ver ciclos de carga y autonomia estimada.
+tags: [bateria, laptop, powercfg, autonomia, nativo]
+symptoms: ["bateria dura poco", "laptop se apaga", "bateria no carga", "autonomia baja"]
+risk: low
+requires_admin: false
+requires_internet: false
+license: nativo de Windows
+source:
+  type: native_command
+  command: powercfg /batteryreport /output "%USERPROFILE%\reporte-bateria.html" && start "" "%USERPROFILE%\reporte-bateria.html"
+steps:
+  - Ejecutar la herramienta; el informe se abre en el navegador.
+  - Comparar DESIGN CAPACITY con FULL CHARGE CAPACITY en "Installed batteries".
+  - Por debajo de ~60% de la capacidad original se recomienda reemplazar la bateria.
+warnings:
+  - Solo funciona en equipos con bateria.

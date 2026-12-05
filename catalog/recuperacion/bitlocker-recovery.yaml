@@ -1,0 +1,26 @@
+id: bitlocker-recovery
+name: Localizar y gestionar clave de recuperacion BitLocker
+category: recuperacion
+summary: Guia de emergencia cuando el equipo pide la clave de 48 digitos de BitLocker al encender.
+context: >-
+  Muy frecuente en laptops modernas (Windows 11 cifra dispositivos de fabrica al iniciar sesion
+  con cuenta Microsoft) tras una actualizacion de BIOS, cambio de placa o entrada a WinRE.
+purpose:
+  - Encontrar la clave de recuperacion de 48 digitos en las cuentas del cliente.
+  - Verificar el estado de cifrado y respaldar el protector desde un Windows que aun inicia.
+tags: [bitlocker, cifrado, clave, 48 digitos, pantalla azul bitlocker, tpm]
+symptoms: ["pide clave bitlocker", "pantalla azul bitlocker", "escriba la clave de recuperacion"]
+risk: medium
+requires_admin: true
+requires_internet: false
+license: nativo de Windows
+source:
+  type: guide
+steps:
+  - "Anotar los primeros 8 caracteres del 'Identificador de clave' que muestra la pantalla de BitLocker."
+  - "Cuenta Microsoft personal: abrir desde el celular https://aka.ms/myrecoverykey e iniciar sesion con el correo del propietario (probar tambien correos secundarios, de universidad o de quien configuro la laptop)."
+  - "Cuenta laboral o educativa (Entra ID / Office 365): abrir https://aka.ms/aadrecoverykey o pedirla al administrador TI."
+  - "Si Windows AUN inicia: abrir terminal como Admin y ejecutar 'manage-bde -protectors -get C:' para guardar la clave antes de actualizar BIOS o reparar el arranque."
+  - "Antes de actualizar la BIOS de una laptop cifrada, suspender BitLocker un reinicio con: Suspend-BitLocker -MountPoint 'C:' -RebootCount 1"
+warnings:
+  - Sin la clave de 48 digitos NO existe metodo tecnico para descifrar los datos; la unica salida seria formatear perdiendo la informacion.

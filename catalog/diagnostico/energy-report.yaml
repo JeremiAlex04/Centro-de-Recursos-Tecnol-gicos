@@ -1,0 +1,24 @@
+id: energy-report
+name: Reporte de eficiencia energetica y suspension (powercfg)
+category: diagnostico
+summary: Analiza durante 60 segundos que drivers o dispositivos impiden suspender o consumen bateria de mas.
+context: >-
+  Util cuando una laptop se calienta guardada en la mochila, no entra en suspension o drena
+  bateria en reposo.
+purpose:
+  - Detectar errores de administracion de energia, USB o drivers que mantienen despierto el equipo.
+tags: [energia, suspension, bateria, powercfg, laptop, nativo]
+symptoms: ["no entra en suspension", "laptop se calienta suspendida", "consume mucha bateria en reposo"]
+risk: low
+requires_admin: true
+requires_internet: false
+license: nativo de Windows
+source:
+  type: native_command
+  command: powercfg /energy /output "%USERPROFILE%\reporte-energia.html" && start "" "%USERPROFILE%\reporte-energia.html"
+steps:
+  - Abrir la terminal como Administrador y cerrar programas innecesarios.
+  - No tocar el raton ni el teclado durante los 60 segundos de trazado.
+  - Revisar los bloques rojos ("Errores") al principio del informe HTML generado.
+warnings:
+  - Requiere permisos de Administrador para ejecutarse.

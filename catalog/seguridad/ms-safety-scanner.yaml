@@ -1,0 +1,26 @@
+id: ms-safety-scanner
+name: Microsoft Safety Scanner
+category: seguridad
+summary: Escaner antivirus oficial de Microsoft, portable y de un solo uso.
+context: >-
+  Segunda opinion oficial con el motor de Defender actualizado, util cuando el antivirus
+  instalado esta deshabilitado o no detecta la amenaza. Caduca a los 10 dias de descargarlo.
+purpose:
+  - Escaneo completo sin instalar nada.
+  - Verificar un equipo cuando el antivirus residente fue desactivado por el malware.
+tags: [antivirus, microsoft, defender, portable, malware, virus]
+symptoms: ["tengo virus", "antivirus desactivado", "defender no abre", "infeccion"]
+risk: low
+requires_admin: true
+requires_internet: true
+license: free (Microsoft)
+source:
+  type: url
+  url: https://learn.microsoft.com/es-es/defender-endpoint/safety-scanner-download
+steps:
+  - Descargar MSERT.exe (64 bits) desde la pagina oficial.
+  - Ejecutarlo como Administrador y elegir "Examen completo".
+  - Al terminar, revisar el resultado y el registro en %SYSTEMROOT%\debug\msert.log.
+warnings:
+  - El escaner expira a los 10 dias; descarga uno nuevo en cada intervencion.
+  - Un examen completo puede tardar varias horas.

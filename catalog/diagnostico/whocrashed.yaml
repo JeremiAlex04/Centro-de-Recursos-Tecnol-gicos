@@ -1,0 +1,24 @@
+id: whocrashed
+name: WhoCrashed - Explicacion legible de pantallazos azules
+category: diagnostico
+summary: Analiza volcados de memoria y explica en lenguaje sencillo la causa probable del BSOD.
+context: >-
+  Complementa a BlueScreenView resolviendo simbolos de depuracion de Microsoft para indicar si
+  el fallo apunta a un driver concreto, sobrecalentamiento o fallo de memoria.
+purpose:
+  - Traducir codigos STOP complejos (WHEA_UNCORRECTABLE_ERROR, DRIVER_POWER_STATE_FAILURE) a causas claras.
+tags: [bsod, pantallazo azul, crash, volcado, minidump]
+symptoms: ["pantallazo azul dificil", "whea uncorrectable error", "analizar crash"]
+risk: low
+requires_admin: true
+requires_internet: true
+license: free (Home Edition)
+source:
+  type: url
+  url: https://www.resplendence.com/downloads
+steps:
+  - Descargar e instalar WhoCrashed Free Home Edition.
+  - Abrir el programa y pulsar el boton verde "Analyze".
+  - Desplazarse hacia abajo hasta la seccion "Crash Dump Analysis" y leer la conclusion de cada volcado.
+warnings:
+  - Requiere conexion a Internet la primera vez para descargar simbolos de depuracion de Microsoft.

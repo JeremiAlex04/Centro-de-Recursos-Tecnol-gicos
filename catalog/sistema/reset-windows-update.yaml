@@ -1,0 +1,28 @@
+id: reset-windows-update
+name: Reiniciar componentes de Windows Update
+category: sistema
+summary: Detiene los servicios de actualizacion, renombra su cache dañada y los vuelve a iniciar.
+context: >-
+  Cuando las actualizaciones fallan con errores (0x80070002, 0x800f081f...), se quedan
+  descargando en 0% o se instalan una y otra vez, la cache de Windows Update suele estar
+  corrupta. Renombrarla obliga a Windows a reconstruirla.
+purpose:
+  - Desatascar actualizaciones que no avanzan o fallan siempre.
+  - Liberar espacio ocupado por descargas de actualizaciones corruptas.
+tags: [windows update, actualizaciones, softwaredistribution, catroot2, nativo]
+symptoms: ["windows update no funciona", "actualizaciones fallan", "actualizacion atascada", "error 0x8007"]
+risk: medium
+requires_admin: true
+requires_internet: false
+license: nativo de Windows
+source:
+  type: native_command
+  command: 'powershell -NoProfile -Command "Stop-Service wuauserv,bits,cryptsvc -Force; $s = Get-Date -Format yyyyMMddHHmmss; Rename-Item $env:windir\SoftwareDistribution SoftwareDistribution.$s.old; Rename-Item $env:windir\System32\catroot2 catroot2.$s.old; Start-Service cryptsvc,bits,wuauserv; Write-Host Listo: reinicia y busca actualizaciones."'
+steps:
+  - Abrir la terminal como Administrador.
+  - Ejecutar la herramienta y esperar el mensaje "Listo".
+  - Reiniciar el equipo y buscar actualizaciones de nuevo.
+  - Cuando todo funcione, se pueden borrar las carpetas *.old de C:\Windows y C:\Windows\System32.
+warnings:
+  - Se pierde el historial visible de actualizaciones (las actualizaciones instaladas no se desinstalan).
+  - Ejecuta antes sfc-dism si el problema persiste tras este reinicio.

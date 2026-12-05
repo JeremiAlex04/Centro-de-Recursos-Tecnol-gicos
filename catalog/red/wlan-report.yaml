@@ -1,0 +1,23 @@
+id: wlan-report
+name: Reporte de diagnostico Wi-Fi (wlanreport)
+category: red
+summary: Genera un informe visual HTML con las causas exactas de desconexiones Wi-Fi de los ultimos 3 dias.
+context: >-
+  Herramienta nativa de Windows que registra cada caida de red inalambrica, el motivo de
+  desconexion (driver, senal debil, autenticacion del router) y el estado del adaptador.
+purpose:
+  - Saber si las microcortes de Wi-Fi son culpa del router del cliente o de la tarjeta Wi-Fi del PC.
+tags: [wifi, desconexiones, red, wlanreport, intermitente, nativo]
+symptoms: ["wifi se desconecta a cada rato", "internet intermitente", "se cae el wifi"]
+risk: low
+requires_admin: true
+requires_internet: false
+license: nativo de Windows
+source:
+  type: native_command
+  command: netsh wlan show wlanreport && start "" "%ProgramData%\Microsoft\Windows\WlanReport\wlan-report-latest.html"
+steps:
+  - Abrir la terminal como Administrador y ejecutar la herramienta.
+  - En el HTML abierto, revisar el grafico superior de sesiones (circulos rojos con X) y leer "Disconnect reasons".
+warnings:
+  - Requiere permisos de Administrador para recopilar los eventos del sistema.

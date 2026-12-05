@@ -1,0 +1,26 @@
+id: ddu
+name: Display Driver Uninstaller (DDU)
+category: drivers
+summary: Limpia de raiz restos de controladores NVIDIA, AMD e Intel para resolver pantallas negras o crashes.
+context: >-
+  Cuando el instalador normal de video falla, hay parpadeos, errores de DirectX o se cambia de
+  tarjeta grafica (ej. de NVIDIA a AMD), DDU en Modo Seguro deja el sistema como recien instalado.
+purpose:
+  - Corregir pantallazos azules de video (nvlddmkm.sys, amdkmdag.sys, igdkmd64.sys).
+  - Hacer una instalacion limpia de drivers graficos o de audio Realtek.
+tags: [ddu, gpu, video, nvidia, amd, intel, pantalla negra, modo seguro]
+symptoms: ["pantalla parpadea", "driver de video se detuvo", "cambiar tarjeta grafica", "error instalando nvidia o amd"]
+risk: medium
+requires_admin: true
+requires_internet: true
+license: freeware (Wagnardsoft)
+source:
+  type: url
+  url: https://www.wagnardsoft.com/display-driver-uninstaller-ddu-
+steps:
+  - Descargar ANTES el driver oficial nuevo de NVIDIA/AMD/Intel y dejarlo en el Escritorio.
+  - Extraer DDU, desconectar Internet (para que Windows Update no instale un driver viejo al volver) e iniciar en Modo Seguro.
+  - En DDU seleccionar "Dispositivo -> GPU", la marca correspondiente y pulsar "Limpiar y reiniciar".
+  - Al iniciar Windows normal, instalar el driver oficial descargado y reconectar Internet.
+warnings:
+  - Ejecutalo preferiblemente desde Modo Seguro y crea un punto de restauracion previo.

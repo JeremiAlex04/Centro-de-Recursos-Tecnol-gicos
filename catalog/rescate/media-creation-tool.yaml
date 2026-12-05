@@ -1,0 +1,25 @@
+id: media-creation-tool
+name: Media Creation Tool - ISO oficial de Windows
+category: rescate
+summary: Herramienta oficial de Microsoft para descargar la ISO limpia de Windows 10 u 11.
+context: >-
+  Garantiza que la imagen de instalacion proviene directamente de los servidores de
+  Microsoft, sin modificaciones ni malware.
+purpose:
+  - Descargar un archivo ISO oficial de Windows 10/11 para copiarlo a Ventoy o Rufus.
+  - Crear directamente una unidad USB de instalacion oficial.
+tags: [windows, iso, microsoft, formateo, instalador, oficial]
+symptoms: ["descargar windows oficial", "reinstalar windows limpio", "iso windows 11"]
+risk: low
+requires_admin: true
+requires_internet: true
+license: free (Microsoft)
+source:
+  type: url
+  url: https://www.microsoft.com/es-es/software-download/windows11
+steps:
+  - Abrir la pagina oficial y descargar la herramienta "Crear soportes de instalacion".
+  - Ejecutar como Administrador y elegir idioma y edicion.
+  - Seleccionar "Archivo ISO" si vas a copiarlo en un USB con Ventoy, o "Unidad flash USB" para grabarlo directo.
+warnings:
+  - Si eliges "Unidad flash USB", se borraran todos los archivos del pendrive seleccionado.

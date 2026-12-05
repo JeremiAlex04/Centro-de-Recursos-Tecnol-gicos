@@ -1,0 +1,24 @@
+id: reset-spooler
+name: Reiniciar y limpiar cola de impresion (Spooler)
+category: sistema
+summary: Detiene el servicio Spooler, borra trabajos de impresion atascados y lo reinicia.
+context: >-
+  Cuando un documento se queda en "Eliminando..." o "Imprimiendo" indefinidamente y bloquea
+  toda la impresora, vaciar la carpeta PRINTERS del sistema desbloquea la cola al instante.
+purpose:
+  - Desatascar trabajos de impresion que no se dejan cancelar.
+  - Recuperar el servicio de impresion sin reiniciar toda la PC.
+tags: [impresora, cola, spooler, impresion, atascado, nativo]
+symptoms: ["impresora no imprime", "cola de impresion atascada", "documento no se borra de la cola"]
+risk: low
+requires_admin: true
+requires_internet: false
+license: nativo de Windows
+source:
+  type: native_command
+  command: powershell -NoProfile -Command "Stop-Service Spooler -Force; Remove-Item -Path \"$env:SystemRoot\System32\spool\PRINTERS\*\" -Force -ErrorAction SilentlyContinue; Start-Service Spooler; Write-Host 'Cola de impresion limpia y servicio reiniciado.'"
+steps:
+  - Abrir la terminal como Administrador.
+  - Ejecutar la herramienta y volver a enviar un documento de prueba.
+warnings:
+  - Se eliminan todos los documentos pendientes de imprimir en ese momento en el equipo.

@@ -1,0 +1,23 @@
+id: emsisoft-ek
+name: Emsisoft Emergency Kit
+category: seguridad
+summary: Kit antivirus portable de doble motor ideal para llevar actualizado en el USB de emergencia.
+context: >-
+  Totalmente portable: se extrae en una carpeta del USB, permite actualizar sus firmas y
+  escanear cualquier PC sin dejar rastro en el registro del cliente.
+purpose:
+  - Llevar un escaner de doble motor en el pendrive tecnico listo para usar.
+tags: [antivirus, portable, emsisoft, usb, malware]
+symptoms: ["escanear desde usb", "segunda opinion malware"]
+risk: low
+requires_admin: true
+requires_internet: true
+license: free (uso no comercial / emergencia)
+source:
+  type: url
+  url: https://www.emsisoft.com/en/home/emergency-kit/
+steps:
+  - Descargar y extraer en una carpeta del USB (ej. Portables\Emsisoft).
+  - Ejecutar start emergency kit scanner.exe, pulsar "Update Now" y luego "Malware Scan".
+warnings:
+  - Revisa la cuarentena antes de eliminar archivos propios de software contable a medida.

@@ -1,0 +1,27 @@
+id: test-memoria
+name: Prueba de memoria RAM (mdsched / MemTest86)
+category: diagnostico
+summary: Comprueba la RAM en busca de errores que causan pantallazos azules y reinicios aleatorios.
+context: >-
+  Una RAM defectuosa provoca BSOD con codigos variados, cierres inesperados y archivos
+  corruptos. El Diagnostico de memoria de Windows viene integrado; MemTest86 (booteable)
+  es mas exhaustivo.
+purpose:
+  - Confirmar o descartar la RAM como causa de pantallazos azules.
+  - Identificar el modulo defectuoso probando uno por uno.
+tags: [ram, memoria, bsod, mdsched, memtest, nativo]
+symptoms: ["pantallazo azul", "reinicios aleatorios", "bsod", "se cuelga", "memory management"]
+risk: low
+requires_admin: true
+requires_internet: false
+license: nativo de Windows
+source:
+  type: native_command
+  command: mdsched.exe
+steps:
+  - Guardar el trabajo y elegir "Reiniciar ahora y comprobar si hay problemas".
+  - Pulsar F1 durante la prueba para elegir modo Extendido si se sospecha mucho de la RAM.
+  - Al volver a Windows, el resultado aparece como notificacion o en el Visor de eventos (origen MemoryDiagnostics-Results).
+  - "Prueba exhaustiva: descargar MemTest86 Free (https://www.memtest86.com/download.htm), grabarlo en USB y dejar al menos 4 pasadas."
+warnings:
+  - Cualquier error en la prueba indica RAM defectuosa; prueba los modulos por separado para identificarlo.

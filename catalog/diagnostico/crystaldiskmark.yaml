@@ -1,0 +1,25 @@
+id: crystaldiskmark
+name: CrystalDiskMark - Prueba de velocidad de discos
+category: diagnostico
+summary: Mide las velocidades reales de lectura y escritura secuencial y aleatoria de SSD, NVMe, HDD y USB.
+context: >-
+  Un disco puede aparecer "Bueno" en S.M.A.R.T. pero rendir a una fraccion de su velocidad
+  por falta de TRIM, sobrecalentamiento, puerto SATA/PCIe limitado o memoria cache agotada.
+purpose:
+  - Comprobar que un SSD o NVMe nuevo rinde a la velocidad anunciada tras una migracion.
+  - Detectar unidades USB falsas o extremadamente lentas.
+tags: [velocidad, benchmark, ssd, nvme, disco, rendimiento, portable]
+symptoms: ["ssd lento", "copiar archivos tarda mucho", "probar velocidad de disco"]
+risk: low
+requires_admin: false
+requires_internet: true
+license: free (MIT)
+source:
+  type: url
+  url: https://crystalmark.info/en/software/crystaldiskmark/
+steps:
+  - Descargar la edicion Standard en ZIP (portable) y extraerla.
+  - Cerrar programas pesados, elegir la unidad a evaluar y pulsar "All".
+  - "Referencia orientativa SEQ1M: HDD ~100-180 MB/s, SSD SATA ~500 MB/s, NVMe Gen3/4 ~2000-7000 MB/s."
+warnings:
+  - No ejecutes pruebas repetidas innecesarias en discos que ya presentan fallos fisicos.

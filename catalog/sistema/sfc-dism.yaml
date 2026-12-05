@@ -1,0 +1,29 @@
+id: sfc-dism
+name: Reparar archivos de Windows (DISM + SFC)
+category: sistema
+summary: Repara la imagen de Windows y los archivos del sistema dañados con las herramientas nativas.
+context: >-
+  Primer recurso ante un Windows inestable. DISM repara el almacen de componentes (la "copia
+  de seguridad" interna de Windows) usando Windows Update y luego SFC reemplaza los archivos
+  del sistema corruptos con esa copia sana.
+purpose:
+  - Corregir errores de DLL faltantes o dañadas.
+  - Reparar menu Inicio, Configuracion o apps del sistema que no abren.
+  - Arreglar fallas despues de apagones, malware o actualizaciones interrumpidas.
+tags: [sfc, dism, reparar, corrupto, archivos del sistema, nativo]
+symptoms: ["windows inestable", "error dll", "menu inicio no abre", "apps del sistema no abren", "windows lento"]
+risk: low
+requires_admin: true
+requires_internet: true
+license: nativo de Windows
+source:
+  type: native_command
+  command: DISM /Online /Cleanup-Image /RestoreHealth & sfc /scannow
+steps:
+  - Abrir la terminal como Administrador.
+  - Dejar que DISM llegue al 100% (puede tardar 10-30 min y parecer detenido en 20% o 62%).
+  - SFC se ejecuta a continuacion; esperar a que termine la verificacion.
+  - Reiniciar el equipo al finalizar.
+warnings:
+  - Si SFC indica que no pudo reparar algunos archivos, reinicia y ejecutalo de nuevo.
+  - Sin Internet DISM puede fallar; en ese caso usa una ISO de Windows con /Source:WIM.

@@ -1,0 +1,24 @@
+id: kvrt
+name: Kaspersky Virus Removal Tool (KVRT)
+category: seguridad
+summary: Escaner portable gratuito de alta deteccion contra troyanos, ransomware activo y rootkits.
+context: >-
+  No instala servicios permanentes ni entra en conflicto con el antivirus del cliente.
+  Excelente segunda opinion cuando se sospecha de malware complejo.
+purpose:
+  - Desinfectar memoria, sectores de arranque y carpetas del sistema sin instalar antivirus.
+tags: [antivirus, kaspersky, kvrt, portable, malware, rootkit, troyano]
+symptoms: ["sospecha de troyano", "escaner antivirus portable", "virus persistente"]
+risk: low
+requires_admin: true
+requires_internet: true
+license: free (escaneo bajo demanda)
+source:
+  type: url
+  url: https://www.kaspersky.es/downloads/free-virus-removal-tool
+steps:
+  - Descargar KVRT.exe recien actualizado (sus bases vienen integradas en el ejecutable).
+  - Ejecutar como Administrador, pulsar "Change parameters" y marcar tambien la unidad C:\ completa si la infeccion es grave.
+  - Pulsar "Start scan" y aplicar las acciones recomendadas de cuarentena/desinfeccion.
+warnings:
+  - Descarga siempre una copia fresca antes de usarla para contar con las ultimas firmas.

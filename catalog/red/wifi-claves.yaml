@@ -1,0 +1,25 @@
+id: wifi-claves
+name: Ver claves Wi-Fi guardadas
+category: red
+summary: Lista todas las redes Wi-Fi guardadas en el equipo con su contrasena.
+context: >-
+  Muy util para conectar otros dispositivos del cliente o anotar la clave antes de formatear,
+  cuando nadie recuerda la contrasena del Wi-Fi.
+purpose:
+  - Recuperar la contrasena de la red Wi-Fi del cliente.
+  - Respaldar los perfiles Wi-Fi antes de reinstalar Windows.
+tags: [wifi, contrasena, clave, netsh, red, nativo]
+symptoms: ["olvide la clave del wifi", "contrasena wifi", "antes de formatear"]
+risk: low
+requires_admin: true
+requires_internet: false
+license: nativo de Windows
+source:
+  type: native_command
+  command: 'powershell -NoProfile -Command "(netsh wlan show profiles) | Select-String '':\s+(.+)$'' | ForEach-Object { $n = $_.Matches[0].Groups[1].Value.Trim(); $k = (netsh wlan show profile name=\"$n\" key=clear) | Select-String ''Key Content|Contenido de la clave''; [pscustomobject]@{Red = $n; Clave = if ($k) { ($k.Line -split '':'', 2)[1].Trim() } else { '''' }} } | Format-Table -AutoSize"'
+steps:
+  - Abrir la terminal como Administrador.
+  - Ejecutar la herramienta y anotar la clave de la red deseada.
+  - "Para respaldar todos los perfiles: netsh wlan export profile key=clear folder=C:\\WifiBackup"
+warnings:
+  - Muestra contrasenas en pantalla; usala solo en equipos del cliente y con su autorizacion.

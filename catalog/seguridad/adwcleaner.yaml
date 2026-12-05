@@ -1,0 +1,25 @@
+id: adwcleaner
+name: AdwCleaner - Quitar adware y barras de herramientas
+category: seguridad
+summary: Herramienta portable que elimina adware, extensiones maliciosas y buscadores impuestos.
+context: >-
+  Sin instalacion y en pocos minutos limpia el tipo de infeccion mas comun en equipos de
+  usuarios: barras de herramientas, buscadores cambiados y programas basura.
+purpose:
+  - Restablecer el buscador y la pagina de inicio secuestrados.
+  - Eliminar extensiones y tareas programadas de adware.
+tags: [adware, navegador, extensiones, buscador, portable, malwarebytes]
+symptoms: ["navegador secuestrado", "buscador cambiado", "publicidad", "barras de herramientas", "ventanas emergentes"]
+risk: low
+requires_admin: true
+requires_internet: true
+license: free
+source:
+  type: url
+  url: https://www.malwarebytes.com/adwcleaner
+steps:
+  - Descargar adwcleaner.exe (no requiere instalacion).
+  - Ejecutarlo como Administrador y pulsar "Analizar ahora".
+  - Revisar la lista, pulsar "Limpiar y reparar" y reiniciar.
+warnings:
+  - Cierra los navegadores y guarda el trabajo; la limpieza requiere reiniciar.

@@ -1,0 +1,27 @@
+id: robocopy-rescate
+name: Rescate tolerante a fallos con Robocopy
+category: recuperacion
+summary: Guia y plantilla de comando nativo para extraer carpetas de usuario saltando archivos ilegibles.
+context: >-
+  El Explorador de Windows suele abortar toda la copia si encuentra un solo archivo corrupto
+  o una ruta demasiado larga. Robocopy con pocos reintentos (/R:1 /W:1) salta los sectores
+  dañados, rescata el 99% restante y deja un registro exacto de lo que fallo.
+purpose:
+  - Extraer Documentos, Escritorio e Imagenes desde un disco lento o con sectores defectuosos.
+  - Copiar millones de archivos respetando fechas y sin detenerse por rutas largas.
+tags: [robocopy, respaldo, copiar, disco dañado, rescatar archivos, nativo]
+symptoms: ["copia se traba al sacar archivos", "error de redundancia ciclica al copiar", "respaldar usuario antes de formatear"]
+risk: low
+requires_admin: true
+requires_internet: false
+license: nativo de Windows
+source:
+  type: guide
+steps:
+  - "Conectar el disco externo de respaldo (ej. unidad E:) y verificar que tenga espacio suficiente."
+  - "Abrir PowerShell o CMD como Administrador (o desde Hiren's BootCD PE / WinRE si Windows no inicia)."
+  - "Ejecutar adaptando usuario y letras: robocopy \"C:\\Users\\CLIENTE\" \"E:\\Respaldo_Cliente\" /E /ZB /DCOPY:T /R:1 /W:1 /XJ /XD AppData \"Application Data\" Temp /LOG:\"E:\\rescate.log\" /TEE"
+  - "Significado clave: /R:1 /W:1 evita quedarse colgado horas en un sector malo; /XJ ignora bucles de enlaces simbolicos; /XD AppData omite gigas de cache temporal."
+  - "Al finalizar, revisar E:\\rescate.log buscando la columna 'Failed' para informar al cliente si algun archivo puntual estaba dañado."
+warnings:
+  - Nunca uses /MIR si en el destino ya hay otros archivos importantes, porque /MIR purga en el destino lo que no exista en el origen.

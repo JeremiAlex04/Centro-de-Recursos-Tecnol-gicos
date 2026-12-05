@@ -1,0 +1,27 @@
+id: punto-restauracion
+name: Crear punto de restauracion
+category: sistema
+summary: Activa Restaurar sistema en C y crea un punto de restauracion antes de modificar el equipo.
+context: >-
+  Red de seguridad obligatoria antes de usar cualquier herramienta de riesgo medio o alto
+  (tweaks, drivers, limpieza de malware, ediciones de registro). Permite volver atras si
+  algo sale mal.
+purpose:
+  - Poder deshacer cambios de drivers, registro o programas.
+  - Proteger el equipo del cliente antes de cualquier intervencion.
+tags: [restauracion, respaldo, seguridad, checkpoint, nativo]
+symptoms: ["antes de reparar", "crear respaldo", "volver atras"]
+risk: low
+requires_admin: true
+requires_internet: false
+license: nativo de Windows
+source:
+  type: native_command
+  command: powershell -NoProfile -Command "Enable-ComputerRestore -Drive 'C:\'; Checkpoint-Computer -Description 'recursos-jeremialex04' -RestorePointType MODIFY_SETTINGS; Get-ComputerRestorePoint | Select-Object -Last 3 | Format-Table -AutoSize"
+steps:
+  - Abrir la terminal como Administrador.
+  - Ejecutar la herramienta y comprobar que el nuevo punto aparece en la lista.
+  - Para restaurar mas tarde ejecutar rstrui.exe (o desde WinRE si Windows no arranca).
+warnings:
+  - Windows solo permite crear un punto cada 24 horas por este metodo; si ya existe uno reciente se reutiliza.
+  - Un punto de restauracion NO respalda documentos personales.

@@ -1,0 +1,27 @@
+id: recuva
+name: Recuva - Recuperar archivos borrados
+category: recuperacion
+summary: Asistente sencillo para recuperar archivos eliminados recientemente o de la papelera vaciada.
+context: >-
+  Opcion rapida y facil cuando el usuario borro archivos hace poco y el disco esta sano.
+  Para casos complejos (particiones, RAW, formateos) usar TestDisk/PhotoRec.
+purpose:
+  - Recuperar documentos, fotos o carpetas borradas por accidente.
+  - Recuperar archivos de USB y memorias SD.
+tags: [recuperar, borrado, papelera, datos, usb, sd]
+symptoms: ["borre archivos", "vacie la papelera", "perdi documentos", "archivos eliminados"]
+risk: medium
+requires_admin: true
+requires_internet: true
+license: free (version gratuita)
+source:
+  type: url
+  url: https://www.ccleaner.com/recuva/download
+steps:
+  - Descargar preferiblemente la version portable y ejecutarla desde un USB (no instalar en el disco afectado).
+  - Elegir el tipo de archivo y la ubicacion donde estaban.
+  - Activar "Escaneo profundo" si el primer escaneo no los encuentra.
+  - Recuperar los archivos en verde a un disco o USB diferente.
+warnings:
+  - No instales ni guardes nada en el disco afectado; cada escritura reduce la posibilidad de recuperar.
+  - Desmarca ofertas de software adicional durante la instalacion.

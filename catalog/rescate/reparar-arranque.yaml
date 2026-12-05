@@ -1,0 +1,31 @@
+id: reparar-arranque
+name: Reparar arranque de Windows (bootrec / bcdboot)
+category: rescate
+summary: Reconstruye el gestor de arranque cuando Windows no inicia o entra en bucle de reparacion.
+context: >-
+  Errores como "Bootmgr is missing", "No se encontro sistema operativo", 0xc000000f o el bucle
+  de "Reparacion automatica" suelen deberse a un BCD o particion EFI dañados. Se repara desde
+  el Simbolo del sistema del entorno de recuperacion (WinRE) o desde un USB de instalacion.
+purpose:
+  - Recrear los archivos de arranque en la particion EFI (UEFI) o MBR (BIOS).
+  - Recuperar el arranque tras clonar un disco, cambiar de disco o instalar Linux.
+tags: [arranque, boot, bcd, efi, bootrec, bcdboot, winre]
+symptoms: ["pc no arranca", "bootmgr is missing", "no se encontro sistema operativo", "bucle reparacion automatica", "0xc000000f"]
+risk: high
+requires_admin: true
+requires_internet: false
+license: nativo de Windows
+source:
+  type: guide
+steps:
+  - "Arrancar desde un USB de instalacion de Windows > Reparar el equipo > Solucionar problemas > Simbolo del sistema (o entrar a WinRE apagando el equipo 3 veces durante el arranque)."
+  - "Identificar la letra de Windows: ejecutar 'diskpart', luego 'list vol' (buscar el volumen grande NTFS; en WinRE suele ser D: en lugar de C:)."
+  - "Equipos UEFI (GPT): en diskpart 'sel vol N' del volumen FAT32 de ~100 MB, 'assign letter=S', 'exit'."
+  - "Equipos UEFI: ejecutar 'bcdboot D:\\Windows /s S: /f UEFI' (cambiar D: por la letra de Windows)."
+  - "Equipos BIOS/MBR: ejecutar 'bootrec /fixmbr', 'bootrec /fixboot' y 'bootrec /rebuildbcd'."
+  - "Si 'bootrec /fixboot' da 'Acceso denegado', usar el metodo bcdboot del paso 4."
+  - "Cerrar la consola y reiniciar quitando el USB."
+warnings:
+  - Seleccionar el volumen o disco equivocado en diskpart puede hacer perder datos. Revisa dos veces antes de asignar letras.
+  - Si el disco tiene fallas fisicas (revisa con CrystalDiskInfo), primero rescata los datos.
+  - Si BitLocker esta activo, se pedira la clave de recuperacion antes de acceder al volumen.

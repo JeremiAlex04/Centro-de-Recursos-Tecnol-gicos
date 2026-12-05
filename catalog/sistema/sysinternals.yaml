@@ -1,0 +1,27 @@
+id: sysinternals
+name: Microsoft Sysinternals Suite (Autoruns / Process Explorer)
+category: sistema
+summary: Suite oficial avanzada para auditar procesos ocultos, servicios, tareas de arranque y bloqueos.
+context: >-
+  Creada por Mark Russinovich (Microsoft). Autoruns muestra absolutamente todo lo que inicia
+  con Windows (mucho mas que el Administrador de tareas) y Process Explorer revela que proceso
+  consume CPU o bloquea una DLL.
+purpose:
+  - Detectar persistencia sospechosa en el arranque, tareas programadas y servicios (Autoruns64.exe).
+  - Inspeccionar procesos con verificacion en VirusTotal (procexp64.exe).
+  - Rastrear fallos de registro o archivos en tiempo real (Procmon64.exe).
+tags: [sysinternals, autoruns, procesos, arranque, microsoft, portable, auditoria]
+symptoms: ["proceso desconocido consume cpu", "programa inicia solo", "revisar arranque a fondo"]
+risk: low
+requires_admin: true
+requires_internet: true
+license: free (Microsoft)
+source:
+  type: url
+  url: https://learn.microsoft.com/es-es/sysinternals/downloads/sysinternals-suite
+steps:
+  - Descargar SysinternalsSuite.zip y extraerlo en tu carpeta de herramientas portables.
+  - Ejecutar Autoruns64.exe como Administrador > Options > activar 'Hide Microsoft Entries' y 'Check VirusTotal.com'.
+  - Desmarcar (no eliminar al principio) entradas huerfanas o maliciosas confirmadas.
+warnings:
+  - En Autoruns no desactives servicios o drivers de Windows que no conozcas; desmarca en vez de borrar para poder revertir.

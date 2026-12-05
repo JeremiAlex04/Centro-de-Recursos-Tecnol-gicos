@@ -1,0 +1,29 @@
+id: chkdsk
+name: Revisar y reparar el disco (CHKDSK)
+category: sistema
+summary: Corrige errores del sistema de archivos NTFS y marca sectores defectuosos de la unidad C.
+context: >-
+  Tras apagones, apagados forzados o un disco que empieza a fallar, el sistema de archivos
+  puede quedar inconsistente. CHKDSK lo repara; en la unidad del sistema se programa para el
+  siguiente reinicio.
+purpose:
+  - Reparar archivos y carpetas corruptos o inaccesibles.
+  - Detectar y aislar sectores defectuosos.
+  - Corregir unidades que piden "examinar y reparar" al conectarse.
+tags: [chkdsk, disco, ntfs, sectores, reparar, nativo]
+symptoms: ["disco con errores", "archivos corruptos", "apagon", "windows tarda en arrancar", "examinar y reparar unidad"]
+risk: medium
+requires_admin: true
+requires_internet: false
+license: nativo de Windows
+source:
+  type: native_command
+  command: "chkdsk C: /f /r"
+steps:
+  - Abrir la terminal como Administrador.
+  - Al preguntar si programar la revision en el proximo reinicio, responder S (o Y).
+  - Reiniciar el equipo y no apagarlo durante la revision (puede tardar horas en discos grandes).
+  - Para otra unidad (ej. un USB), cambiar C por su letra.
+warnings:
+  - En un disco con fallas fisicas, /r puede acelerar su deterioro. Revisa antes su salud con CrystalDiskInfo y rescata datos si esta en estado "Malo".
+  - No interrumpas la revision; un corte puede empeorar la corrupcion.

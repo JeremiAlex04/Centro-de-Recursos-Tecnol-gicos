@@ -1,0 +1,24 @@
+id: wifiinfoview
+name: WifiInfoView - Analizador de canales e interferencias Wi-Fi
+category: red
+summary: Muestra todas las redes Wi-Fi cercanas con su canal, banda (2.4/5/6 GHz) e intensidad en dBm.
+context: >-
+  Utilidad portable de NirSoft para detectar saturacion de canales en edificios u oficinas
+  donde la red Wi-Fi va lenta pese a estar cerca del router.
+purpose:
+  - Elegir el canal menos saturado (1, 6 u 11 en 2.4 GHz; canales 5 GHz libres) para configurar el router.
+  - Medir la calidad real de senal en dBm en distintos puntos del local.
+tags: [wifi, canales, senal, dbm, interferencia, nirsoft, portable]
+symptoms: ["wifi lento con buena senal", "muchas redes wifi interferencia"]
+risk: low
+requires_admin: false
+requires_internet: true
+license: freeware (NirSoft)
+source:
+  type: url
+  url: https://www.nirsoft.net/utils/wifi_info_view.html
+steps:
+  - Descargar el ZIP al final de la pagina oficial y extraer WifiInfoView.exe.
+  - Ordenar por "Channel" o usar el modo "Summary -> Channels" para ver que canales estan colapsados.
+warnings:
+  - Requiere un adaptador Wi-Fi habilitado en el equipo.

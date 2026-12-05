@@ -25,6 +25,7 @@ steps:
   - Pulsar Escanear y luego Actualizar ahora.
   - Reiniciar el equipo al terminar.
 warnings:
+  - "Alternativa recomendada sin adware ni conexion: usa 'sdi-origin' (Snappy Driver Installer Origin)."
   - Activa la creacion de punto de restauracion antes de actualizar.
   - En portatiles de marca, prioriza los drivers del fabricante si algo falla.
 docs: Herramientas/Sistemas/Driver-Booster/README.md

@@ -1,0 +1,25 @@
+id: medicat-usb
+name: Medicat USB - Suite completa de rescate
+category: rescate
+summary: Imagen avanzada basada en Ventoy con Mini Windows 10, herramientas de disco, antivirus y diagnostico.
+context: >-
+  Alternativa mas completa y pesada a Hiren's BootCD PE, pensada para talleres de reparacion
+  con unidades USB o SSD externos de 32 GB o mas.
+purpose:
+  - Disponer de un taller completo de rescate, particionado, clonado y diagnostico en un USB externo.
+tags: [booteable, rescate, ventoy, winpe, suite]
+symptoms: ["kit completo de taller", "usb de rescate avanzado"]
+risk: medium
+requires_admin: true
+requires_internet: true
+license: free
+source:
+  type: url
+  url: https://medicatusb.com/
+steps:
+  - Usar un USB rapido o SSD externo de al menos 32 GB (64 GB recomendado).
+  - Seguir el instalador oficial de Medicat o extraer la imagen sobre un USB con Ventoy.
+  - Arrancar el equipo afectado desde el USB y elegir Mini Windows 10 o la utilidad deseada.
+warnings:
+  - El instalador formatea la unidad USB seleccionada.
+  - Desactiva temporalmente el antivirus del equipo tecnico solo si bloquea herramientas legitimas de recuperacion de claves.

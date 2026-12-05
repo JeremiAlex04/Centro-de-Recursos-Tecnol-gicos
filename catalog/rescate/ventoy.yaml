@@ -1,0 +1,29 @@
+id: ventoy
+name: Ventoy - USB multiboot de emergencia
+category: rescate
+summary: Crea un USB donde basta copiar varias ISO (Windows, Hiren's, Linux) para arrancar cualquiera.
+context: >-
+  Base del kit de emergencia del tecnico. En lugar de grabar un USB por cada sistema,
+  Ventoy prepara el USB una sola vez y despues solo se copian los archivos ISO.
+purpose:
+  - Tener en un solo USB instaladores de Windows 10/11, Hiren's BootCD PE y Linux live.
+  - Arrancar equipos que no inician para rescatar datos o reparar.
+  - Actualizar las ISO copiando y pegando, sin volver a formatear.
+tags: [usb, booteable, iso, multiboot, rescate, formateo]
+symptoms: ["pc no arranca", "necesito usb booteable", "instalar windows", "kit de emergencia"]
+risk: medium
+requires_admin: true
+requires_internet: true
+license: free (GPLv3)
+source:
+  type: url
+  url: https://www.ventoy.net/en/download.html
+steps:
+  - Descargar el ZIP de Windows y extraerlo.
+  - Ejecutar Ventoy2Disk.exe y elegir la unidad USB correcta.
+  - Pulsar Install (borra el USB) y esperar a que termine.
+  - Copiar los archivos .iso directamente al USB.
+  - En el equipo averiado, arrancar desde el USB (F8/F11/F12/Esc) y elegir la ISO.
+warnings:
+  - La instalacion BORRA todo el contenido del USB seleccionado. Verifica la letra de unidad.
+  - Si Secure Boot bloquea el arranque, usa la opcion "Secure Boot Support" o desactivalo temporalmente.

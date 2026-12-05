@@ -1,0 +1,24 @@
+id: reset-iconos-cache
+name: Reconstruir cache de iconos y miniaturas
+category: sistema
+summary: Limpia la cache grafica de Explorer cuando los iconos aparecen en blanco o cambiados.
+context: >-
+  Tras desinstalar programas o cambiar asociaciones de archivos, Windows puede mostrar
+  iconos blancos o rotos en el escritorio y la barra de tareas.
+purpose:
+  - Reparar iconos en blanco o mezclados en el Escritorio y el Explorador.
+  - Regenerar miniaturas de imagenes y documentos que no cargan.
+tags: [iconos, miniaturas, explorer, cache, escritorio, nativo]
+symptoms: ["iconos en blanco", "iconos rotos", "miniaturas no cargan"]
+risk: low
+requires_admin: false
+requires_internet: false
+license: nativo de Windows
+source:
+  type: native_command
+  command: powershell -NoProfile -Command "Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 1; Remove-Item \"$env:LOCALAPPDATA\IconCache.db\" -Force -ErrorAction SilentlyContinue; Remove-Item \"$env:LOCALAPPDATA\Microsoft\Windows\Explorer\iconcache*\" -Force -ErrorAction SilentlyContinue; Remove-Item \"$env:LOCALAPPDATA\Microsoft\Windows\Explorer\thumbcache*\" -Force -ErrorAction SilentlyContinue; Start-Process explorer.exe; Write-Host 'Cache de iconos reconstruida.'"
+steps:
+  - Guardar cualquier copia de archivos en curso en el Explorador.
+  - Ejecutar la herramienta; la barra de tareas parpadeara unos segundos al reiniciarse Explorer.
+warnings:
+  - Se cerraran las carpetas abiertas del Explorador de archivos.

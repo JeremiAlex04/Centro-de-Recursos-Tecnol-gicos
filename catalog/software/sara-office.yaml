@@ -1,0 +1,24 @@
+id: sara-office
+name: Solucionador oficial de desinstalacion de Microsoft Office (SaRA)
+category: software
+summary: Herramienta oficial de Microsoft para limpiar por completo instalaciones corruptas de Office / 365.
+context: >-
+  Cuando Word o Excel no abren, la reparacion rapida falla o una version previa impide
+  instalar una nueva edicion de Office, el solucionador oficial barre todos los restos.
+purpose:
+  - Desinstalar por completo Office 2016/2019/2021/365 cuando el Panel de control falla.
+  - Diagnosticar problemas de inicio de sesion o activacion legitima de Microsoft 365.
+tags: [office, word, excel, microsoft 365, desinstalar, reparar]
+symptoms: ["office no abre", "no deja instalar office", "error al reparar office"]
+risk: low
+requires_admin: true
+requires_internet: true
+license: free (Microsoft)
+source:
+  type: url
+  url: https://support.microsoft.com/es-es/office/desinstalar-office-de-un-equipo-pc-9dd49b83-264a-477a-8fcc-2fdf5dbf61d8
+steps:
+  - Abrir el articulo oficial y pulsar el boton de descarga del asistente de desinstalacion de Office.
+  - Seguir el asistente para remover las versiones conflictivas y reiniciar el equipo antes de reinstalar.
+warnings:
+  - Respalda archivos locales de Outlook (.pst) antes de desinstalar Office por completo.

@@ -1,0 +1,30 @@
+id: hirens-bootcd-pe
+name: Hiren's BootCD PE
+category: rescate
+summary: Entorno Windows PE booteable con cientos de utilidades para rescatar equipos que no inician.
+context: >-
+  Cuando Windows no arranca, Hiren's ofrece un escritorio Windows 10 PE desde USB con
+  explorador de archivos, navegador, herramientas de particion, recuperacion, antivirus
+  y reseteo de contrasenas locales.
+purpose:
+  - Copiar datos del cliente desde un Windows que no arranca.
+  - Reparar particiones y arranque, revisar discos y memoria.
+  - Restablecer contrasenas de cuentas locales (con autorizacion del propietario).
+  - Escanear malware sin iniciar el Windows infectado.
+tags: [booteable, rescate, winpe, contrasena, datos, particiones]
+symptoms: ["pc no arranca", "olvide la contrasena", "rescatar archivos", "windows no inicia"]
+risk: medium
+requires_admin: false
+requires_internet: true
+license: free
+source:
+  type: url
+  url: https://www.hirensbootcd.org/download/
+steps:
+  - Descargar HBCD_PE_x64.iso y verificar su hash con el publicado en la web.
+  - Copiar la ISO a un USB con Ventoy (recomendado) o grabarla con Rufus.
+  - Arrancar el equipo desde el USB.
+  - Usar las utilidades del menu de inicio (Backup, Hard Disk Tools, Security, Windows Recovery).
+warnings:
+  - Restablecer contrasenas o acceder a datos solo con autorizacion expresa del propietario del equipo.
+  - Algunos antivirus marcan utilidades incluidas como falsos positivos; descarga solo del sitio oficial.

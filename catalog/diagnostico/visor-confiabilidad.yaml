@@ -1,0 +1,24 @@
+id: visor-confiabilidad
+name: Monitor de confiabilidad de Windows (perfmon /rel)
+category: diagnostico
+summary: Linea de tiempo nativa con todos los cierres inesperados, fallos de drivers y actualizaciones por dia.
+context: >-
+  Una joya oculta de Windows mucho mas clara que el Visor de eventos tradicional: muestra en un
+  calendario exactamente desde que dia empezo a fallar el equipo y que se instalo ese dia.
+purpose:
+  - Correlacionar el inicio de los fallos con una actualizacion de Windows o driver reciente.
+  - Ver el historial de apagados incorrectos, cuelgues de aplicaciones y errores de hardware.
+tags: [confiabilidad, eventos, historial, fallos, cierres, nativo]
+symptoms: ["programas se cierran solos", "desde ayer falla la pc", "historial de errores"]
+risk: low
+requires_admin: false
+requires_internet: false
+license: nativo de Windows
+source:
+  type: native_command
+  command: perfmon /rel
+steps:
+  - Ejecutar el comando y esperar unos segundos a que cargue el grafico por dias.
+  - Hacer clic en los dias con iconos rojos (X) y pulsar "Ver detalles tecnicos" en el evento critico.
+warnings:
+  - Si el historial aparece vacio en un equipo recien instalado, espera unas horas de uso.

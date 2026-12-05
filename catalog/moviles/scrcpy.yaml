@@ -1,0 +1,25 @@
+id: scrcpy
+name: scrcpy - Ver y controlar Android desde la PC
+category: moviles
+summary: Proyecta y controla por USB un telefono Android (util para rescatar datos con pantalla dañada).
+context: >-
+  Herramienta ligera, sin anuncios y de codigo abierto que no requiere instalar nada en el
+  celular (solo tener Depuracion USB activa). Permite operar con teclado y raton del PC.
+purpose:
+  - Rescatar contactos, WhatsApp y archivos de un Android con tactil roto (si ya tenia ADB autorizado).
+  - Brindar soporte tecnico visual o transferir archivos arrastrando a la ventana.
+tags: [android, celular, pantalla rota, adb, espejo, portable]
+symptoms: ["celular pantalla rota sacar datos", "controlar android desde pc"]
+risk: low
+requires_admin: false
+requires_internet: true
+license: free (Apache 2.0)
+source:
+  type: url
+  url: https://github.com/Genymobile/scrcpy/releases/latest
+steps:
+  - Descargar scrcpy-win64-*.zip y extraerlo.
+  - Conectar el telefono por USB con Depuracion USB activada y aceptar la huella RSA en el movil.
+  - Ejecutar scrcpy.exe (o scrcpy-console.bat para ver mensajes de conexion).
+warnings:
+  - Si el celular tiene la pantalla completamente negra y NUNCA tuvo la Depuracion USB activada antes del golpe, scrcpy no podra conectarse (prueba un adaptador USB-OTG con un raton USB o salida HDMI).

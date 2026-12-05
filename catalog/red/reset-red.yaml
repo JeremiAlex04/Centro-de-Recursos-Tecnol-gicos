@@ -1,0 +1,26 @@
+id: reset-red
+name: Reinicio completo de red (Winsock, TCP/IP, DNS)
+category: red
+summary: Restablece Winsock y TCP/IP, renueva la IP y limpia la cache DNS.
+context: >-
+  Soluciona la mayoria de problemas de "Conectado, sin Internet", paginas que no cargan o
+  DNS que no resuelve, especialmente despues de eliminar malware, VPN o proxys.
+purpose:
+  - Recuperar la conexion a Internet cuando el adaptador aparece conectado.
+  - Limpiar configuraciones de red dañadas por malware o programas de VPN.
+tags: [red, internet, wifi, dns, winsock, tcpip, ipconfig, nativo]
+symptoms: ["sin internet", "conectado sin internet", "paginas no cargan", "dns no responde", "wifi sin acceso"]
+risk: medium
+requires_admin: true
+requires_internet: false
+license: nativo de Windows
+source:
+  type: native_command
+  command: netsh winsock reset & netsh int ip reset & ipconfig /release & ipconfig /flushdns & ipconfig /renew
+steps:
+  - Abrir la terminal como Administrador.
+  - Ejecutar la herramienta y esperar a que termine la renovacion de IP.
+  - Reiniciar el equipo (obligatorio para aplicar el reinicio de Winsock).
+warnings:
+  - Se borra la configuracion de IP estatica; anota IP, mascara, puerta de enlace y DNS si el equipo los usa.
+  - Algunos programas de VPN pueden necesitar reinstalarse despues.

@@ -1,0 +1,24 @@
+id: cpu-z-gpu-z
+name: CPU-Z - Identificacion exacta de placa, CPU y RAM
+category: diagnostico
+summary: Muestra modelo exacto de placa madre, version de BIOS, tipo/frecuencia de RAM y procesador.
+context: >-
+  Ligero y portable. Ideal para saber que memoria RAM comprar para ampliar una laptop
+  (DDR4/DDR5, frecuencia, slots libres en la pestana SPD) sin desarmar el equipo.
+purpose:
+  - Ver slots de RAM ocupados y libres, voltajes y frecuencias reales.
+  - Consultar modelo exacto de placa madre y version de BIOS antes de actualizarla.
+tags: [cpuz, ram, placa madre, bios, ampliar memoria, hardware, portable]
+symptoms: ["que ram comprar", "cuantos slots de ram tiene", "modelo de placa madre"]
+risk: low
+requires_admin: true
+requires_internet: true
+license: freeware
+source:
+  type: url
+  url: https://www.cpuid.com/softwares/cpu-z.html
+steps:
+  - Descargar la version ZIP en ingles (portable, sin instalador) y ejecutar cpuz_x64.exe.
+  - Revisar Mainboard (modelo y BIOS), Memory (tamano y Dual Channel) y SPD (cada slot fisico).
+warnings:
+  - Descarga el archivo ZIP para evitar instaladores con barras promocionales.

@@ -1,0 +1,24 @@
+id: platform-tools
+name: Android SDK Platform-Tools (ADB y Fastboot oficial)
+category: moviles
+summary: Binarios oficiales de Google (adb y fastboot) para diagnostico, reinicio en recovery y flasheo.
+context: >-
+  Paquete oficial indispensable para desatascar telefonos en bootloop desde Fastboot, hacer
+  sideload de actualizaciones OTA oficiales desde el Recovery o depurar aplicaciones.
+purpose:
+  - Ejecutar comandos 'adb devices', 'adb sideload update.zip' o 'fastboot reboot'.
+  - Diagnosticar registros del sistema Android con 'adb logcat'.
+tags: [adb, fastboot, android, bootloop, recovery, sideload, google, portable]
+symptoms: ["android no pasa del logo", "instalar rom oficial sideload", "comandos adb fastboot"]
+risk: medium
+requires_admin: false
+requires_internet: true
+license: free (Google)
+source:
+  type: url
+  url: https://developer.android.com/tools/releases/platform-tools?hl=es-419
+steps:
+  - Descargar el ZIP para Windows y extraer la carpeta platform-tools.
+  - Abrir una terminal dentro de esa carpeta y verificar conexion con '.\\adb.exe devices' o '.\\fastboot.exe devices'.
+warnings:
+  - Comandos como 'fastboot flashing unlock' o 'fastboot erase' BORRAN todos los datos del telefono.

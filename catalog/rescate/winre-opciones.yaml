@@ -1,0 +1,27 @@
+id: winre-opciones
+name: Entorno de recuperacion de Windows (WinRE y Modo Seguro)
+category: rescate
+summary: Guia para entrar a WinRE, iniciar en Modo Seguro o desinstalar actualizaciones fallidas.
+context: >-
+  Cuando una actualizacion o un driver nuevo deja la pantalla en negro o en bucle, WinRE
+  permite revertir el cambio o entrar en Modo Seguro sin necesitar un USB externo.
+purpose:
+  - Iniciar en Modo Seguro (con o sin red) para desinstalar drivers o malware.
+  - Desinstalar la ultima actualizacion de calidad o caracteristicas que rompio el arranque.
+  - Ejecutar Restaurar sistema desde fuera de Windows.
+tags: [winre, modo seguro, recuperacion, actualizaciones, pantalla negra]
+symptoms: ["pantalla negra tras actualizar", "entrar en modo seguro", "actualizacion rompio windows"]
+risk: medium
+requires_admin: true
+requires_internet: false
+license: nativo de Windows
+source:
+  type: guide
+steps:
+  - "Desde Windows funcional: mantener pulsado Shift mientras haces clic en Reiniciar (o ejecutar 'shutdown /r /o /f /t 0')."
+  - "Si Windows NO inicia: encender el equipo y forzar el apagado (mantener boton de encendido) apenas aparezca el logo, 3 veces seguidas; a la cuarta entrara en 'Preparando reparacion automatica'."
+  - "Ir a Solucionar problemas > Opciones avanzadas."
+  - "Para Modo Seguro: Configuracion de inicio > Reiniciar > pulsar 4 (Modo seguro) o 5 (Modo seguro con red)."
+  - "Si fallo tras actualizar: elegir 'Desinstalar actualizaciones' > 'Desinstalar la ultima actualizacion de calidad'."
+warnings:
+  - Si BitLocker esta activo, ten a mano la clave de recuperacion de 48 digitos (aka.ms/myrecoverykey).

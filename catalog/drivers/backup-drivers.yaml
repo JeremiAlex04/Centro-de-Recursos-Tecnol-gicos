@@ -1,0 +1,25 @@
+id: backup-drivers
+name: Respaldar todos los drivers actuales (pnputil)
+category: drivers
+summary: Exporta todos los controladores de terceros instalados en el equipo a una carpeta antes de formatear.
+context: >-
+  Seguro de vida antes de formatear laptops chinas, tablets Windows, mini-PCs o equipos todo-en-uno
+  cuyos drivers tactiles, de audio o lector de huellas no aparecen en ninguna web.
+purpose:
+  - Guardar una copia exacta de todos los drivers funcionales del equipo en C:\DriversBackup (o copiarlos luego al USB).
+  - Reinstalarlos tras formatear con un solo comando sin necesitar Internet.
+tags: [drivers, respaldo, pnputil, antes de formatear, nativo, offline]
+symptoms: ["guardar drivers antes de formatear", "laptop sin pagina de drivers", "respaldar controladores"]
+risk: low
+requires_admin: true
+requires_internet: false
+license: nativo de Windows
+source:
+  type: native_command
+  command: powershell -NoProfile -Command "$dest = 'C:\DriversBackup'; New-Item -ItemType Directory -Force -Path $dest | Out-Null; pnputil /export-driver * $dest; Write-Host \"Drivers exportados en $dest (muevelos a tu USB antes de formatear).\""
+steps:
+  - Abrir la terminal como Administrador y ejecutar la herramienta.
+  - Copiar la carpeta C:\DriversBackup a tu pendrive USB ANTES de borrar o formatear el disco.
+  - "Tras instalar Windows limpio, restaurar todos de golpe con: pnputil /add-driver E:\\DriversBackup\\*.inf /subdirs /install"
+warnings:
+  - Recuerda mover C:\DriversBackup fuera del disco que vas a formatear.

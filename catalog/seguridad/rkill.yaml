@@ -1,0 +1,25 @@
+id: rkill
+name: RKill - Detener procesos de malware activo
+category: seguridad
+summary: Finaliza procesos maliciosos en memoria que cierran los antivirus o bloquean el Editor del Registro.
+context: >-
+  Primer paso tactico cuando un equipo esta tan infectado que cierra Malwarebytes, AdwCleaner
+  o el Administrador de tareas apenas intentas abrirlos. RKill mata el proceso malicioso
+  (no lo borra) para darte ventana de ejecutar el antivirus inmediatamente despues.
+purpose:
+  - Neutralizar temporalmente malware en ejecucion y restaurar politicas bloqueadas (.exe, regedit, taskmgr).
+tags: [rkill, malware, procesos, bloquea antivirus, portable]
+symptoms: ["el virus cierra el antivirus", "no deja abrir administrador de tareas", "malware bloquea programas"]
+risk: low
+requires_admin: true
+requires_internet: true
+license: freeware (BleepingComputer)
+source:
+  type: url
+  url: https://www.bleepingcomputer.com/download/rkill/
+steps:
+  - Descargar rkill.exe (o su variante iExplore.exe si el malware bloquea el nombre rkill.exe).
+  - Ejecutarlo como Administrador y esperar el reporte de texto.
+  - "NO reiniciar el equipo todavia: pasar inmediatamente Malwarebytes, KVRT o AdwCleaner para borrar la infeccion."
+warnings:
+  - Si reinicias justo despues de RKill sin pasar un antivirus, el malware volvera a cargarse.

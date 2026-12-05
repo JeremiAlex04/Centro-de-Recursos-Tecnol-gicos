@@ -1,0 +1,25 @@
+id: lockhunter
+name: LockHunter - Desbloquear archivos en uso
+category: sistema
+summary: Muestra que proceso bloquea un archivo o carpeta y permite liberarlo o borrarlo al reiniciar.
+context: >-
+  Resuelve el clasico mensaje "La accion no se puede completar porque otro programa abrio el
+  archivo" sin tener que adivinar ni reiniciar a ciegas.
+purpose:
+  - Identificar el proceso exacto que retiene un archivo, carpeta o unidad USB.
+  - Desbloquear el archivo de forma segura o programar su borrado en el proximo arranque.
+tags: [archivo bloqueado, en uso, borrar, usb no expulsa]
+symptoms: ["archivo en uso no se puede borrar", "otro programa abrio el archivo", "no deja expulsar usb"]
+risk: low
+requires_admin: true
+requires_internet: true
+license: freeware
+source:
+  type: url
+  url: https://lockhunter.com/
+steps:
+  - Instalar LockHunter.
+  - Hacer clic derecho sobre el archivo o carpeta bloqueada > "What's locking this file?".
+  - Pulsar "Unlock It!" (o "Delete At Next System Restart" si es un resto rebelde).
+warnings:
+  - No fuerces el desbloqueo de archivos de sistema en C:\Windows\System32.

@@ -1,0 +1,29 @@
+id: rescuezilla
+name: Rescuezilla - Imagen y clonado de discos
+category: recuperacion
+summary: Entorno booteable para crear imagenes de respaldo, restaurarlas y clonar discos (HDD a SSD).
+context: >-
+  Antes de una reparacion arriesgada o cuando un disco esta fallando, conviene sacar una
+  imagen completa. Rescuezilla es una interfaz grafica facil sobre Clonezilla, compatible
+  con sus imagenes.
+purpose:
+  - Respaldar el disco completo del cliente antes de intervenir.
+  - Migrar Windows de un HDD a un SSD sin reinstalar.
+  - Restaurar el equipo a un estado anterior desde una imagen.
+tags: [clonar, imagen, respaldo, backup, ssd, migrar, booteable]
+symptoms: ["cambiar a ssd", "clonar disco", "respaldo completo", "disco fallando"]
+risk: high
+requires_admin: false
+requires_internet: true
+license: free (GPLv3)
+source:
+  type: url
+  url: https://rescuezilla.com/download
+steps:
+  - Descargar la ISO y copiarla a un USB con Ventoy (o grabarla con Rufus).
+  - Arrancar el equipo desde el USB.
+  - "Respaldo: Backup > disco origen > destino externo. Clonado: Clone > origen > destino."
+  - Verificar que la imagen o el clon arrancan antes de formatear el disco original.
+warnings:
+  - En el clonado TODO el contenido del disco destino se borra. Verifica origen y destino por modelo y tamano.
+  - Si el disco origen tiene sectores dañados, considera rescatar primero los archivos importantes.

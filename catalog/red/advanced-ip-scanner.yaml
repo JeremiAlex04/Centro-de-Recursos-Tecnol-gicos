@@ -1,0 +1,25 @@
+id: advanced-ip-scanner
+name: Advanced IP Scanner - Descubrir equipos e impresoras en red
+category: red
+summary: Escanea la red local en segundos mostrando IPs, direcciones MAC, fabricantes y carpetas compartidas.
+context: >-
+  Se puede ejecutar en modo "Ejecutar" (portable, sin instalar). Imprescindible en oficinas
+  cuando una impresora de red dejo de responder porque el router le cambio la IP.
+purpose:
+  - Localizar la IP actual de impresoras de red, camaras, routers y NAS.
+  - Detectar conflictos de red o equipos conectados en una oficina.
+tags: [ip, red local, lan, impresora de red, mac, escaner, portable]
+symptoms: ["impresora de red offline", "cual es la ip de la impresora", "ver dispositivos en la red"]
+risk: low
+requires_admin: false
+requires_internet: true
+license: freeware
+source:
+  type: url
+  url: https://www.advanced-ip-scanner.com/es/
+steps:
+  - Descargar el ejecutable, abrirlo y elegir "Ejecutar" (modo portable sin instalar).
+  - Pulsar "Explorar" para detectar toda la subred actual.
+  - Si encuentras una impresora por DHCP, reconfigurala con IP fija o reserva DHCP en el router.
+warnings:
+  - Usalo unicamente en redes donde tengas autorizacion para realizar soporte.

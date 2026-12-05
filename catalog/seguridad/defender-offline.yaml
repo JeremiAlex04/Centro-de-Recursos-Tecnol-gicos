@@ -1,0 +1,24 @@
+id: defender-offline
+name: Examen de Microsoft Defender sin conexion (Offline Scan)
+category: seguridad
+summary: Reinicia el equipo en un entorno limpio previo a Windows para erradicar rootkits ocultos.
+context: >-
+  Algunos virus y rootkits se cargan junto con el sistema e impiden su eliminacion mientras
+  Windows esta abierto. Defender Offline reinicia en un entorno aislado y limpia el disco desde fuera.
+purpose:
+  - Eliminar malware persistente que reaparece tras cada reinicio o bloquea su borrado.
+tags: [defender, offline, rootkit, virus, microsoft, nativo]
+symptoms: ["virus vuelve a aparecer", "rootkit", "no se deja eliminar malware"]
+risk: medium
+requires_admin: true
+requires_internet: false
+license: nativo de Windows
+source:
+  type: native_command
+  command: powershell -NoProfile -Command "Start-MpWDOScan"
+steps:
+  - "Guardar todo el trabajo abierto: el comando reiniciara el equipo en menos de un minuto."
+  - Dejar que el examen fuera de linea termine (10-20 minutos) y que Windows vuelva a iniciar.
+  - Ver los resultados en Seguridad de Windows > Proteccion contra virus y amenazas > Historial de proteccion.
+warnings:
+  - Reinicia el equipo automaticamente al ejecutarse. Si BitLocker esta activo, ten la clave de recuperacion a mano.

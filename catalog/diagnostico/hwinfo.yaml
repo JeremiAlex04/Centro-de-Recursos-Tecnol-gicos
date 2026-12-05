@@ -1,0 +1,27 @@
+id: hwinfo
+name: HWiNFO - Inventario y sensores de hardware
+category: diagnostico
+summary: Identifica todo el hardware y monitorea temperaturas, voltajes y throttling en tiempo real.
+context: >-
+  Herramienta de referencia para diagnosticar sobrecalentamiento, apagados repentinos y
+  bajo rendimiento. Tambien sirve para conocer el modelo exacto de placa, RAM o GPU.
+purpose:
+  - Ver temperaturas de CPU, GPU y discos bajo carga.
+  - Detectar thermal throttling o limites de energia.
+  - Obtener inventario detallado para fichas tecnicas o compra de repuestos.
+tags: [temperatura, sensores, hardware, inventario, sobrecalentamiento, portable]
+symptoms: ["se apaga solo", "pc se calienta", "ventilador ruidoso", "bajo rendimiento", "que hardware tiene"]
+risk: low
+requires_admin: true
+requires_internet: true
+license: free (uso personal)
+source:
+  type: url
+  url: https://www.hwinfo.com/download/
+steps:
+  - Descargar la version Portable y extraerla.
+  - Ejecutar HWiNFO64.exe y elegir "Sensors-only" para ver temperaturas.
+  - Revisar "CPU Package", "Thermal Throttling" y temperaturas de GPU/discos.
+  - CPU por encima de ~90 C de forma sostenida indica limpieza/pasta termica necesaria.
+warnings:
+  - Usa solo el sitio oficial; existen copias con malware en sitios de descargas.

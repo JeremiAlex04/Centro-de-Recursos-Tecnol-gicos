@@ -1,4 +1,4 @@
-﻿# Centro de Recursos Tecnológicos
+# Centro de Recursos Tecnológicos
 
 Colección organizada de guías, herramientas y recursos para mantenimiento, reparación, activación y soporte informático.
 
@@ -26,35 +26,27 @@ recursos
 | Comando | Descripción |
 |---|---|
 | `recursos list` | Lista todas las herramientas con su categoría, nivel de riesgo y requisitos |
-| `recursos list -c drivers` | Filtra por categoría (`sistema`, `software`, `drivers`, `almacenamiento`, etc.) |
+| `recursos list -c drivers` | Filtra por categoría (`sistema`, `software`, `drivers`, `almacenamiento`, `rescate`, `diagnostico`, `recuperacion`, `seguridad`, `red`, etc.) |
 | `recursos search "wifi"` | Búsqueda por síntomas o palabras clave (ignora tildes y mayúsculas) |
 | `recursos info <id>` | Muestra ficha técnica, contexto, para qué sirve y pasos de uso detallados |
 | `recursos run <id>` | Ejecuta la herramienta seleccionada con verificación de integridad SHA-256 |
 | `recursos install <id>` | Descarga o instala un programa de soporte |
 | `recursos diagnose` | **Asistente interactivo:** te guía según la falla del equipo y sugiere la solución |
+| `recursos emergencia` | **Primeros auxilios:** punto de restauración, S.M.A.R.T., SFC/DISM, CHKDSK, red + informe `.txt` |
+| `recursos report` | Genera ficha técnica completa del equipo (CPU, RAM, discos S.M.A.R.T., Windows, batería) |
 | `recursos doctor` | Revisa privilegios de administrador, PowerShell, conexión y espacio en disco |
 | `recursos docs --build` | Regenera automáticamente el archivo `CATALOGO-HERRAMIENTAS.md` desde los YAML |
-| `recursos export-offline E:\` | Exporta todo el catálogo y binarios a un pendrive USB para emergencias sin internet |
+| `recursos export-offline E:\ -e` | Exporta catálogo, binarios y estructura de **USB de emergencia** (Ventoy, portables, drivers) |
 | `recursos clean` | Limpia los binarios y archivos temporales descargados en caché |
 | `recursos plugin list` | Gestiona módulos opcionales (ej.: activación de Windows/Office) |
 
 
 ---
 
-## 🖥️ Aplicación de Escritorio Gráfica
+## 💻 Uso solo por terminal
 
-Si prefieres una interfaz visual con ventanas, tarjetas interactivas y botones:
-
-1. Haz doble clic en el archivo **Iniciar_Centro_Recursos.bat** (en la raíz del repositorio).
-2. O escribe en la terminal: ecursos gui (o ecursos-gui).
-
-### Características de la App de Escritorio:
-- **Tarjetas visuales** con descripción clara de **cuándo y cómo aplicar** cada herramienta en soporte técnico.
-- **Búsqueda en tiempo real**: filtra por síntomas (ej.: *wifi, lentitud, formateo, desinstalar*).
-- **Asistente de diagnóstico integrado**: haz clic en el problema y te sugiere la herramienta exacta.
-- **Evaluación de salud del PC (Doctor)**: monitorea memoria, discos C: y D:, internet y permisos de administrador.
-- **Modo Oscuro / Claro** con diseño moderno nativo para Windows.
-- **Ejecución y visor de guías** en ventana emergente con consola de progreso en vivo.
+La herramienta funciona exclusivamente por línea de comandos (no hay interfaz gráfica).
+Haz doble clic en **Iniciar_Centro_Recursos.bat** para abrir una terminal lista para usar los comandos `recursos`.
 
 ---
 

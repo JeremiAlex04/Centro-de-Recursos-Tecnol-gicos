@@ -1,0 +1,26 @@
+id: bluescreenview
+name: BlueScreenView - Analizar pantallazos azules
+category: diagnostico
+summary: Lee los minidumps de Windows y senala el driver o archivo que causo cada BSOD.
+context: >-
+  Tras un pantallazo azul, Windows guarda un volcado en C:\Windows\Minidump. BlueScreenView
+  lo interpreta y resalta el modulo responsable, lo que orienta a actualizar o quitar un driver.
+purpose:
+  - Identificar el driver causante (ej. nvlddmkm.sys = video NVIDIA, rt640x64.sys = red Realtek).
+  - Ver el codigo de error y la fecha de cada pantallazo.
+tags: [bsod, pantallazo azul, minidump, driver, nirsoft, portable]
+symptoms: ["pantallazo azul", "bsod", "reinicios aleatorios", "error critico"]
+risk: low
+requires_admin: false
+requires_internet: true
+license: freeware (NirSoft)
+source:
+  type: url
+  url: https://www.nirsoft.net/utils/blue_screen_view.html
+steps:
+  - Descargar la version ZIP de 64 bits y extraerla.
+  - Ejecutar BlueScreenView.exe; carga automaticamente los volcados de C:\Windows\Minidump.
+  - Seleccionar un pantallazo y revisar en el panel inferior los archivos resaltados en rojo.
+  - Buscar el nombre del .sys resaltado para saber a que driver pertenece y actualizarlo o reinstalarlo.
+warnings:
+  - Si no hay minidumps, activa "Volcado de memoria pequeno" en Sistema > Configuracion avanzada > Inicio y recuperacion.

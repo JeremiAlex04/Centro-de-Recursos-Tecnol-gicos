@@ -1,0 +1,24 @@
+id: hdsentinel
+name: Hard Disk Sentinel (Edicion Portable Trial)
+category: diagnostico
+summary: Diagnostico detallado en texto claro del porcentaje de vida util y errores de comunicacion de discos.
+context: >-
+  Complemento de CrystalDiskInfo: traduce los atributos S.M.A.R.T. complejos a un porcentaje
+  de salud y explica si los errores provienen de sectores fisicos o de un cable SATA defectuoso.
+purpose:
+  - Obtener un veredicto claro de vida util estimada para mostrar al cliente.
+  - Distinguir entre disco dañado y errores CRC de cableado SATA/NVMe.
+tags: [disco, smart, vida util, hdd, ssd, cable sata, portable]
+symptoms: ["porcentaje de vida del disco", "errores de lectura en disco"]
+risk: low
+requires_admin: true
+requires_internet: true
+license: trial / free (lectura basica)
+source:
+  type: url
+  url: https://www.hdsentinel.com/download.php
+steps:
+  - Descargar la version Portable ZIP y extraerla.
+  - Ejecutar HDSentinel.exe como Administrador y leer el resumen textual de cada unidad.
+warnings:
+  - La version gratuita es suficiente para diagnostico; las pruebas de escritura destructivas requieren licencia y borran datos.

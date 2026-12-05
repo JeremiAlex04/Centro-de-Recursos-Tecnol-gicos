@@ -1,0 +1,28 @@
+id: testdisk-photorec
+name: TestDisk + PhotoRec - Recuperar particiones y archivos
+category: recuperacion
+summary: Recupera particiones perdidas, discos RAW y archivos borrados o formateados.
+context: >-
+  Suite de codigo abierto de referencia. TestDisk reconstruye tablas de particion y sectores
+  de arranque; PhotoRec recupera archivos por su firma aunque el sistema de archivos este dañado.
+purpose:
+  - Recuperar una particion borrada o un disco que aparece como RAW o "sin formato".
+  - Rescatar fotos, documentos y videos de discos, USB y memorias SD formateadas.
+tags: [recuperar, datos, particion, raw, formateado, borrado, sd, portable]
+symptoms: ["borre archivos", "disco raw", "usb pide formatear", "particion perdida", "formatee por error", "memoria sd dañada"]
+risk: high
+requires_admin: true
+requires_internet: true
+license: free (GPL)
+source:
+  type: url
+  url: https://www.cgsecurity.org/wiki/TestDisk_Download
+steps:
+  - Descargar la version para Windows 64 bits y extraerla (es portable).
+  - "Particion perdida o RAW: ejecutar testdisk_win.exe > Create > elegir disco > Analyse > Quick Search > Write."
+  - "Archivos borrados: ejecutar qphotorec_win.exe (interfaz) > elegir disco y particion > carpeta destino en OTRO disco > Search."
+  - Revisar los archivos recuperados antes de devolver el disco al cliente.
+warnings:
+  - NUNCA guardes los archivos recuperados en el mismo disco que estas recuperando; se sobrescriben datos.
+  - Deja de usar el disco afectado de inmediato para aumentar las probabilidades de recuperacion.
+  - En TestDisk, "Write" modifica la tabla de particiones; si dudas, primero haz una imagen del disco.

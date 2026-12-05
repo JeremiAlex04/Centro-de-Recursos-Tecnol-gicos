@@ -1,0 +1,29 @@
+id: rufus
+name: Rufus - Crear USB de instalacion
+category: rescate
+summary: Graba ISOs de Windows o Linux en un USB booteable, con opcion de saltar requisitos de Windows 11.
+context: >-
+  Herramienta portable y ligera para crear medios de instalacion. Permite generar
+  instaladores de Windows 11 sin TPM/Secure Boot ni cuenta Microsoft obligatoria.
+purpose:
+  - Crear un USB de instalacion de Windows 10/11.
+  - Instalar Windows 11 en equipos sin TPM 2.0 o CPU no soportada.
+  - Grabar ISOs de diagnostico (MemTest86, Linux live) en modo DD.
+tags: [usb, booteable, iso, windows11, tpm, formateo, instalar]
+symptoms: ["instalar windows", "formatear pc", "windows 11 no compatible", "necesito usb booteable"]
+risk: medium
+requires_admin: true
+requires_internet: true
+license: free (GPLv3)
+source:
+  type: url
+  url: https://rufus.ie/es/
+steps:
+  - Descargar la version portable de Rufus.
+  - Conectar el USB y seleccionarlo en "Dispositivo".
+  - Pulsar SELECCIONAR y elegir la ISO (o usar DESCARGAR para obtener una ISO oficial).
+  - Esquema de particion GPT para equipos UEFI (actuales); MBR para BIOS antiguas.
+  - Pulsar EMPEZAR y marcar las personalizaciones de Windows deseadas.
+warnings:
+  - Se borra todo el contenido del USB.
+  - Saltar requisitos de Windows 11 puede dejar el equipo sin algunas actualizaciones futuras.

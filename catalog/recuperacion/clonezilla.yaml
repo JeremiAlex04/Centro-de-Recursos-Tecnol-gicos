@@ -1,0 +1,25 @@
+id: clonezilla
+name: Clonezilla Live - Clonado avanzado de discos y red
+category: recuperacion
+summary: Estacion booteable ligera en modo texto para clonar discos o desplegar imagenes en serie.
+context: >-
+  Estándar industrial sobre el que se basa Rescuezilla. Consume muy poca RAM y permite
+  clonado multicast para laboratorios de computo o equipos muy antiguos.
+purpose:
+  - Clonar discos en equipos con muy poca RAM donde entornos graficos no arrancan.
+  - Desplegar una misma imagen maestra en decenas de PCs de un laboratorio.
+tags: [clonar, imagen, backup, booteable, laboratorio, linux]
+symptoms: ["clonar muchos equipos", "pc antigua poca ram clonar disco"]
+risk: high
+requires_admin: false
+requires_internet: true
+license: free (GPL)
+source:
+  type: url
+  url: https://clonezilla.org/downloads.php
+steps:
+  - Descargar la ISO estable (amd64) y copiarla al USB con Ventoy.
+  - Elegir device-image (crear/restaurar imagen) o device-device (clonado directo).
+  - Revisar con sumo cuidado el nombre y tamano de sda / nvme0n1 antes de confirmar con 'y'.
+warnings:
+  - "Interfaz en modo texto: confundir el disco origen con el destino destruira irremediablemente los datos del cliente. Si prefieres interfaz visual, usa 'rescuezilla'."

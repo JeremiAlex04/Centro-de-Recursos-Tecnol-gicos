@@ -1,0 +1,28 @@
+id: sdi-origin
+name: Snappy Driver Installer Origin (SDIO)
+category: drivers
+summary: Instalador de drivers portable, sin publicidad, que funciona sin Internet con paquetes offline.
+context: >-
+  Alternativa recomendada a Driver Booster. Con los paquetes de drivers descargados
+  previamente en un USB permite instalar red, Wi-Fi, sonido y chipset en equipos recien
+  formateados que aun no tienen conexion.
+purpose:
+  - Instalar drivers en un equipo sin Internet (incluido el driver de red).
+  - Actualizar drivers sin adware ni suscripciones.
+tags: [drivers, offline, portable, red, wifi, sonido, chipset]
+symptoms: ["sin drivers de red", "falta sonido", "wifi no aparece", "recien formateado", "dispositivo desconocido"]
+risk: medium
+requires_admin: true
+requires_internet: true
+license: free (GPLv3)
+source:
+  type: url
+  url: https://www.glenn.delahoy.com/snappy-driver-installer-origin/
+steps:
+  - Descargar el ZIP y extraerlo en un USB.
+  - En un equipo con Internet, ejecutar SDIO y descargar los paquetes de drivers completos (o solo indices para modo online).
+  - En el equipo afectado, ejecutar SDIO_x64 desde el USB.
+  - Crear el punto de restauracion que ofrece, marcar los drivers sugeridos e instalar.
+warnings:
+  - Los paquetes completos ocupan mas de 40 GB; usa un USB o disco externo grande.
+  - Instala solo los drivers marcados como mejores coincidencias; evita reemplazar drivers del fabricante que funcionan.
