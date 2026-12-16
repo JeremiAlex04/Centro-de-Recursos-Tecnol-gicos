@@ -49,17 +49,10 @@ Centro-de-Recursos-Tecnol-gicos/
 │   │   └── Versiones-SQL-Server-Antiguas/
 │   └── Virtualizacion/
 │
-├── Scripts/                                # Referencias de scripts de sistema y activación
-│   ├── Activacion/
-│   │   └── KMS-Tools/
-│   └── Windows/
-│       └── Group-Policy-Editor/
-│
-└── PC/                                     # Instaladores, paquetes y notas originales ordenadas
+└── PC/                                     # Instaladores y paquetes originales ordenados
     ├── Desbloquear/
     ├── Instaladores/                       # Driver Booster, Revo Uninstaller
-    ├── No ejecuta App.exe/                 # Instrucciones visuales
-    └── Notas/                              # Notas .txt originales de referencia
+    └── No ejecuta App.exe/                 # Instrucciones visuales
 ```
 
 ## Uso
