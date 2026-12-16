@@ -9,7 +9,7 @@ Colección organizada de herramientas, guías y recursos para diagnóstico, mant
 - [`Guia/`](Guia/) — Guías paso a paso (Windows, almacenamiento, etc.).
 - [`Recursos/`](Recursos/) — Drivers, virtualización y recursos complementarios.
 - [`Scripts/`](Scripts/) — Referencias de scripts de sistema y activación.
-- [`PC/`](PC/), [`CELULARES/`](CELULARES/), [`OTROS/`](OTROS/) — Instaladores, paquetes y notas originales.
+- [`PC/`](PC/) — Instaladores, paquetes y notas originales.
 
 ## Uso
 

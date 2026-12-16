@@ -1,0 +1,27 @@
+id: recuperar-contactos
+name: Recuperador de Contactos Móviles (Android / iOS)
+category: moviles
+summary: Herramienta de terminal en Python para buscar, recuperar y exportar contactos de Android (ADB) e iOS (respaldos locales) a vCard (.vcf) y CSV.
+context: >-
+  Útil cuando los contactos desaparecen del teléfono, quedan ocultos en otra cuenta o el equipo
+  falla al guardar contactos nuevos. Permite extraerlos al formato nativo .vcf (vCard 3.0) y
+  diagnosticar problemas de almacenamiento o permisos en Android.
+purpose:
+  - Buscar y exportar contactos de Android por USB (ADB) incluyendo cuentas ocultas.
+  - Extraer contactos desde respaldos locales sin cifrar de iOS (AddressBook.sqlitedb).
+  - Diagnosticar causas frecuentes por las que Android no guarda contactos nuevos.
+tags: [contactos, android, ios, adb, vcard, vcf, recuperacion, moviles, python]
+symptoms: ["contactos desaparecieron", "no guarda contactos nuevos", "recuperar contactos android", "exportar contactos vcf"]
+risk: low
+requires_admin: false
+requires_internet: false
+license: open-source (local)
+source:
+  type: local
+  path: Herramientas/Celulares/Recuperar-Contactos/main.py
+steps:
+  - Conectar el móvil a la PC por USB (en Android activar Depuración USB; en iOS contar con un respaldo local sin cifrar).
+  - Ejecutar 'Herramientas/Celulares/Recuperar-Contactos/Iniciar.bat' o 'python Herramientas/Celulares/Recuperar-Contactos/main.py'.
+  - Elegir el sistema operativo (Android o iOS) y seleccionar START para exportar los contactos a .vcf y .csv.
+warnings:
+  - En iOS el respaldo local de iTunes / Dispositivos Apple no debe estar cifrado para poder leer AddressBook.sqlitedb.
