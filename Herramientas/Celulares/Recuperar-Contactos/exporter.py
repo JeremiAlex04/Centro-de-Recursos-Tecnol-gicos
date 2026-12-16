@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import shutil
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -147,3 +148,24 @@ def build_output_paths(base_dir: Path, os_label: str) -> tuple[Path, Path]:
     vcf_path = exports_dir / f"contactos_{os_label}_{stamp}.vcf"
     csv_path = exports_dir / f"contactos_{os_label}_{stamp}.csv"
     return vcf_path, csv_path
+
+
+def get_pc_downloads_dir() -> Path:
+    """Obtiene la carpeta Downloads / Descargas del usuario en la PC."""
+    home = Path.home()
+    for candidate in (home / "Downloads", home / "Descargas"):
+        if candidate.is_dir():
+            return candidate
+    fallback = home / "Downloads"
+    fallback.mkdir(parents=True, exist_ok=True)
+    return fallback
+
+
+def copy_exports_to_downloads(vcf_path: Path, csv_path: Path) -> tuple[Path, Path]:
+    """Copia los archivos .vcf y .csv también a la carpeta Descargas/Downloads de la PC."""
+    downloads_dir = get_pc_downloads_dir()
+    dl_vcf = downloads_dir / vcf_path.name
+    dl_csv = downloads_dir / csv_path.name
+    shutil.copy2(vcf_path, dl_vcf)
+    shutil.copy2(csv_path, dl_csv)
+    return dl_vcf, dl_csv

@@ -15,7 +15,7 @@ from android_handler import (
     list_android_devices,
     push_vcf_to_android,
 )
-from exporter import build_output_paths, export_csv, export_vcard
+from exporter import build_output_paths, copy_exports_to_downloads, export_csv, export_vcard
 from ios_handler import detect_ios_usb_devices, extract_ios_contacts, find_ios_backups
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -72,31 +72,44 @@ def _select_android_device(adb: str) -> str | None:
 
 
 def flow_android() -> None:
+    adb = find_adb()
+    if not adb:
+        _clear_screen()
+        _header("Modo Android (USB / ADB)")
+        print("\n[!] No se encontró 'adb' (Android Platform Tools) en esta PC.")
+        print("    Instálalo con:  winget install Google.PlatformTools")
+        print("    O coloca adb.exe en C:\\platform-tools\\ y vuelve a intentar.")
+        _pause()
+        return
+
     while True:
         _clear_screen()
         _header("Modo Android (USB / ADB)")
-
-        adb = find_adb()
-        if not adb:
-            print("\n[!] No se encontró 'adb' (Android Platform Tools) en esta PC.")
-            print("    Instálalo con:  winget install Google.PlatformTools")
-            print("    O coloca adb.exe en C:\\platform-tools\\ y vuelve a intentar.")
-            _pause()
-            return
-
         print(f"\nADB detectado: {adb}")
-        print("\nOpciones:")
-        print("  [1] START — Buscar contactos y guardar en formato Android (.vcf + .csv)")
-        print("  [2] Diagnóstico — Revisar por qué no guarda contactos nuevos")
-        print("  [0] Volver al menú principal")
-
-        op = input("\nElige una opción: ").strip()
-        if op == "0":
-            return
+        print("[*] Detectando dispositivo Android conectado por USB...")
 
         serial = _select_android_device(adb)
         if not serial:
-            _pause()
+            print("\nOpciones:")
+            print("  [R] Reintentar detección de dispositivo")
+            print("  [0] Volver al menú principal")
+            retry = input("\nElige una opción: ").strip().lower()
+            if retry == "0":
+                return
+            continue
+
+        model = get_device_model(adb, serial)
+        print(f"\n[OK] Dispositivo listo: {model} ({serial})")
+        print("\nOpciones:")
+        print("  [1] START — Iniciar búsqueda de contactos y guardar (.vcf + .csv)")
+        print("  [2] Diagnóstico — Revisar por qué no guarda contactos nuevos")
+        print("  [R] Volver a detectar dispositivo")
+        print("  [0] Volver al menú principal")
+
+        op = input("\nElige una opción: ").strip().lower()
+        if op == "0":
+            return
+        if op == "r":
             continue
 
         if op == "1":
@@ -118,10 +131,13 @@ def flow_android() -> None:
             vcf_path, csv_path = build_output_paths(BASE_DIR, "android")
             export_vcard(contacts, vcf_path)
             export_csv(contacts, csv_path)
+            dl_vcf, dl_csv = copy_exports_to_downloads(vcf_path, csv_path)
 
             print(f"\n[OK] Se recuperaron {len(contacts)} contactos.")
-            print(f"  - Formato nativo Android/iOS (.vcf): {vcf_path}")
-            print(f"  - Respaldo legible en Excel  (.csv): {csv_path}")
+            print(f"  - Guardado en herramienta (.vcf): {vcf_path}")
+            print(f"  - Guardado en herramienta (.csv): {csv_path}")
+            print(f"  - Guardado en Descargas   (.vcf): {dl_vcf}")
+            print(f"  - Guardado en Descargas   (.csv): {dl_csv}")
 
             send = input("\n¿Enviar el archivo .vcf a /sdcard/Download/ del celular ahora? (s/n): ").strip().lower()
             if send == "s":
@@ -155,30 +171,51 @@ def flow_ios() -> None:
     while True:
         _clear_screen()
         _header("Modo iOS (iPhone / iPad)")
+        print("\n[*] Detectando dispositivo iOS conectado por USB...")
 
         usb_devices = detect_ios_usb_devices()
+        backups = find_ios_backups()
+
         if usb_devices:
-            print(f"\n[OK] iPhone detectado por USB (UDID): {', '.join(usb_devices)}")
+            print(f"[OK] Dispositivo iOS detectado por USB: {', '.join(usb_devices)}")
         else:
-            print("\n[*] Nota iOS: Apple no permite leer contactos en vivo por USB sin respaldo.")
-            print("    Este módulo lee tus respaldos locales de iTunes / Dispositivos Apple.")
+            print("[!] No se detectó un iPhone/iPad conectado por USB.")
+            print("    Conéctalo y confía en esta PC ('Confiar en esta computadora').")
 
-        print("\nOpciones:")
-        print("  [1] START — Buscar respaldos locales de iOS y exportar contactos (.vcf + .csv)")
-        print("  [2] Indicar manualmente una carpeta de respaldo iOS")
-        print("  [0] Volver al menú principal")
+        if backups:
+            print(f"[OK] Respaldos locales disponibles en esta PC: {len(backups)}")
+        else:
+            print("[*] Sin respaldos locales aún (iTunes / Dispositivos Apple).")
 
-        op = input("\nElige una opción: ").strip()
-        if op == "0":
-            return
+        if not usb_devices and not backups:
+            print("\nOpciones:")
+            print("  [R] Reintentar detección de dispositivo")
+            print("  [2] Indicar manualmente una carpeta de respaldo iOS")
+            print("  [0] Volver al menú principal")
+            op = input("\nElige una opción: ").strip().lower()
+            if op == "0":
+                return
+            if op != "2":
+                continue
+        else:
+            print("\nOpciones:")
+            print("  [1] START — Iniciar búsqueda de contactos en respaldos locales (.vcf + .csv)")
+            print("  [2] Indicar manualmente una carpeta de respaldo iOS")
+            print("  [R] Volver a detectar dispositivo")
+            print("  [0] Volver al menú principal")
+            op = input("\nElige una opción: ").strip().lower()
+            if op == "0":
+                return
+            if op == "r":
+                continue
 
         extra_dir: Path | None = None
         if op == "2":
             raw_path = input("Ruta de la carpeta que contiene el respaldo iOS: ").strip().strip('"')
             if raw_path:
                 extra_dir = Path(raw_path)
+            backups = find_ios_backups(extra_dir)
 
-        backups = find_ios_backups(extra_dir)
         if not backups:
             print("\n[!] No se encontraron respaldos locales de iOS en esta PC.")
             print("    Pasos rápidos:")
@@ -222,10 +259,13 @@ def flow_ios() -> None:
         vcf_path, csv_path = build_output_paths(BASE_DIR, "ios")
         export_vcard(contacts, vcf_path)
         export_csv(contacts, csv_path)
+        dl_vcf, dl_csv = copy_exports_to_downloads(vcf_path, csv_path)
 
         print(f"\n[OK] Se recuperaron {len(contacts)} contactos.")
-        print(f"  - Formato nativo iOS/Android (.vcf): {vcf_path}")
-        print(f"  - Respaldo legible en Excel  (.csv): {csv_path}")
+        print(f"  - Guardado en herramienta (.vcf): {vcf_path}")
+        print(f"  - Guardado en herramienta (.csv): {csv_path}")
+        print(f"  - Guardado en Descargas   (.vcf): {dl_vcf}")
+        print(f"  - Guardado en Descargas   (.csv): {dl_csv}")
         print("\nCómo importarlo en iPhone:")
         print("  - Sube el archivo .vcf a iCloud.com -> Contactos -> Importar vCard,")
         print("    o envíatelo por correo/AirDrop y ábrelo en el iPhone.")

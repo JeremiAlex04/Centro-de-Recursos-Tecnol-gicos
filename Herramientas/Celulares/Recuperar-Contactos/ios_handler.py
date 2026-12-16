@@ -26,21 +26,46 @@ class IOSBackupInfo:
 
 
 def detect_ios_usb_devices() -> list[str]:
-    """Intenta detectar iPhones conectados por USB si libimobiledevice (idevice_id) está en PATH."""
+    """Detecta iPhones/iPads conectados por USB (libimobiledevice o PnP en Windows)."""
     idevice_id = shutil.which("idevice_id")
-    if not idevice_id:
-        return []
-    try:
-        proc = subprocess.run(
-            [idevice_id, "-l"],
-            capture_output=True,
-            text=True,
-            timeout=10,
-        )
-        if proc.returncode == 0:
-            return [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
-    except (subprocess.TimeoutExpired, OSError):
-        pass
+    if idevice_id:
+        try:
+            proc = subprocess.run(
+                [idevice_id, "-l"],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            if proc.returncode == 0:
+                found = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
+                if found:
+                    return found
+        except (subprocess.TimeoutExpired, OSError):
+            pass
+
+    # Fallback en Windows: detectar dispositivo Apple conectado por USB vía PowerShell PnP
+    if os.name == "nt":
+        try:
+            ps_cmd = (
+                "Get-PnpDevice -Status OK | "
+                "Where-Object { $_.FriendlyName -match 'Apple iPhone|Apple iPad|Apple Mobile Device' } | "
+                "Select-Object -ExpandProperty FriendlyName"
+            )
+            proc = subprocess.run(
+                ["powershell", "-NoProfile", "-Command", ps_cmd],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=8,
+            )
+            if proc.returncode == 0:
+                names = list(dict.fromkeys(ln.strip() for ln in proc.stdout.splitlines() if ln.strip()))
+                if names:
+                    return names
+        except (subprocess.TimeoutExpired, OSError):
+            pass
+
     return []
 
 
